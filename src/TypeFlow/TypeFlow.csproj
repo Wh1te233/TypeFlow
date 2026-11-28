@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Version>0.4.1</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UnityManagedDir Condition="'$(UnityManagedDir)' == '' and '$(GameDir)' != ''">$(GameDir)/A Dance of Fire and Ice_Data/Managed</UnityManagedDir>
+    <UmmAssembly Condition="'$(UmmAssembly)' == '' and '$(UnityManagedDir)' != ''">$(UnityManagedDir)/UnityModManager/UnityModManager.dll</UmmAssembly>
+    <HarmonyAssembly Condition="'$(HarmonyAssembly)' == '' and '$(UmmAssembly)' != ''">$([System.IO.Path]::GetDirectoryName('$(UmmAssembly)'))/0Harmony.dll</HarmonyAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="UnityModManager" HintPath="$(UmmAssembly)" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(HarmonyAssembly)" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(UnityManagedDir)/Assembly-CSharp.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="SkyHook.Unity" HintPath="$(UnityManagedDir)/SkyHook.Unity.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="RDTools" HintPath="$(UnityManagedDir)/RDTools.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="UnityEngine" HintPath="$(UnityManagedDir)/UnityEngine.dll" Private="false" ExternallyResolved="true" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(UnityManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(UnityManagedDir)/UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextRenderingModule" HintPath="$(UnityManagedDir)/UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(UnityManagedDir)/UnityEngine.UI.dll" Private="false" ExternallyResolved="true" />
+    <None Update="Info.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Chart/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(UmmAssembly)')" Text="Pass -p:UmmAssembly to the UMM runtime DLL, or pass -p:GameDir for an installed UMM." />
+    <Error Condition="!Exists('$(HarmonyAssembly)')" Text="Pass -p:HarmonyAssembly if 0Harmony.dll is outside the UMM runtime directory." />
+    <Error Condition="!Exists('$(UnityManagedDir)/UnityEngine.IMGUIModule.dll')" Text="Pass -p:UnityManagedDir for Unity 6 references, or pass -p:GameDir for the Steam game directory." />
+    <Error Condition="!Exists('$(UnityManagedDir)/Assembly-CSharp.dll')" Text="Use the managed assemblies from the Steam game." />
+  </Target>
+</Project>

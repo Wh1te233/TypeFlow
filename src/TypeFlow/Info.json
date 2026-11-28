@@ -1,0 +1,9 @@
+{
+  "Id": "TypeFlow",
+  "DisplayName": "TypeFlow",
+  "Author": "TypeFlow",
+  "Version": "0.4.1",
+  "ManagerVersion": "0.33.4",
+  "AssemblyName": "TypeFlow.dll",
+  "EntryMethod": "TypeFlow.Main.Load"
+}
